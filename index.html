@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clone Aplikasi Catatan (Fungsional)</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+    }
+    header {
+      background: #2563eb;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    textarea {
+      width: 100%;
+      height: 100px;
+      padding: 10px;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #2563eb;
+      color: white;
+      font-size: 14px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+    li {
+      background: #e5e7eb;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hapus {
+      background: #dc2626;
+      padding: 6px 10px;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Clone Google Keep (Sederhana)</h1>
+  <p>Aplikasi Catatan HTML + JavaScript</p>
+</header>
+
+<div class="container">
+  <textarea id="catatan" placeholder="Tulis catatan..."></textarea>
+  <button onclick="simpanCatatan()">Simpan Catatan</button>
+
+  <ul id="daftarCatatan"></ul>
+</div>
+
+<script>
+  const daftar = document.getElementById("daftarCatatan");
+
+  function loadCatatan() {
+    const data = JSON.parse(localStorage.getItem("catatan")) || [];
+    daftar.innerHTML = "";
+    data.forEach((teks, index) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span>${teks}</span>
+        <button class="hapus" onclick="hapusCatatan(${index})">Hapus</button>
+      `;
+      daftar.appendChild(li);
+    });
+  }
+
+  function simpanCatatan() { 
+    const input = document.getElementById("catatan");
+    if (input.value.trim() === "") return alert("Catatan kosong");
+
+    const data = JSON.parse(localStorage.getItem("catatan")) || [];
+    data.push(input.value);
+    localStorage.setItem("catatan", JSON.stringify(data));
+    input.value = "";
+    loadCatatan();
+  }
+
+  function hapusCatatan(index) {
+    const data = JSON.parse(localStorage.getItem("catatan"));
+    data.splice(index, 1);
+    localStorage.setItem("catatan", JSON.stringify(data));
+    loadCatatan();
+  }
+
+  loadCatatan();
+</script>
+
+</body>
+</html>
